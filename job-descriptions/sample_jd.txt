@@ -1,0 +1,41 @@
+Staff Software Engineer — Platform Engineering
+TechCorp Inc. | San Francisco, CA (Hybrid) | Full-Time
+
+ABOUT TECHCORP
+TechCorp is a fast-growing fintech company building the next generation of payment infrastructure for small and medium businesses. We serve 500,000+ merchants globally and process $10B+ in annual transactions.
+
+ABOUT THE ROLE
+We are looking for a Staff Software Engineer to join our Platform Engineering team. You will be responsible for the technical strategy and execution of our core infrastructure, working closely with the CTO, engineering managers, and cross-functional product teams. This is a senior individual contributor role with strong leadership expectations.
+
+RESPONSIBILITIES
+- Architect, design, and implement highly scalable distributed systems handling millions of requests per day
+- Define technical standards, best practices, and system design patterns for the engineering organisation
+- Lead cross-functional technical initiatives from inception through delivery
+- Mentor senior and mid-level engineers; conduct thorough code reviews
+- Partner with the product management team to translate business requirements into technical roadmaps
+- Drive reliability engineering: define SLOs, build observability tooling, lead incident response
+- Evaluate and adopt new technologies to improve developer productivity and system performance
+
+REQUIREMENTS
+- 7+ years of software engineering experience, with at least 3 years in a senior or staff-level role
+- Deep expertise in distributed systems, microservices architecture, and system design
+- Strong proficiency in at least one of: Go, Python, Java, or TypeScript
+- Experience with cloud platforms (AWS preferred), Docker, and Kubernetes
+- Proven track record of leading technical projects and mentoring engineers
+- Excellent communication and stakeholder management skills
+- Experience with CI/CD pipelines, infrastructure as code (Terraform), and observability tools
+- Familiarity with SQL and NoSQL databases (PostgreSQL, Redis, DynamoDB)
+- Agile/Scrum experience
+
+NICE TO HAVE
+- Experience with Kafka or other event streaming platforms
+- Contributions to open-source projects
+- Experience in fintech or payments domain
+- Familiarity with GraphQL, gRPC, or serverless architectures
+
+WHAT WE OFFER
+- Competitive salary ($200K–$280K base) + equity
+- Flexible hybrid work environment
+- Health, dental, and vision insurance
+- $5,000 annual learning and development budget
+- 401(k) with company match

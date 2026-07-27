@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Prep Bot</title>
+
+  <!-- Google Material Design fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <!-- Material Web Components -->
+  <link rel="stylesheet" href="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.css" />
+  <script src="https://unpkg.com/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+
+  <!-- PDF.js for reading PDF resumes/JDs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Chart.js for progress charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="mdc-typography">
+
+  <!-- Top App Bar -->
+  <header class="mdc-top-app-bar mdc-top-app-bar--fixed app-bar">
+    <div class="mdc-top-app-bar__row">
+      <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-start">
+        <span class="material-icons mdc-top-app-bar__navigation-icon">psychology</span>
+        <span class="mdc-top-app-bar__title">Interview Prep Bot</span>
+      </section>
+      <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-end">
+        <button id="nav-setup" class="mdc-button nav-btn nav-btn--active">
+          <span class="mdc-button__ripple"></span>
+          <span class="material-icons mdc-button__icon">upload_file</span>
+          <span class="mdc-button__label">Setup</span>
+        </button>
+        <button id="nav-quiz" class="mdc-button nav-btn" disabled>
+          <span class="mdc-button__ripple"></span>
+          <span class="material-icons mdc-button__icon">quiz</span>
+          <span class="mdc-button__label">Quiz</span>
+        </button>
+        <button id="nav-history" class="mdc-button nav-btn">
+          <span class="mdc-button__ripple"></span>
+          <span class="material-icons mdc-button__icon">history</span>
+          <span class="mdc-button__label">History</span>
+        </button>
+      </section>
+    </div>
+  </header>
+
+  <main class="mdc-top-app-bar--fixed-adjust main-content">
+
+    <!-- ===== SETUP PAGE ===== -->
+    <section id="page-setup" class="page page--active">
+      <div class="page-header">
+        <h1 class="mdc-typography--headline4">Prepare Your Interview</h1>
+        <p class="mdc-typography--subtitle1">Upload your resume and job description, then choose your interviewer profile.</p>
+      </div>
+
+      <div class="setup-grid">
+
+        <!-- Hidden file inputs — outside drop zones to avoid event conflicts -->
+        <input type="file" id="resume-file-input" accept=".txt,.pdf" style="display:none" />
+        <input type="file" id="jd-file-input" accept=".txt,.pdf" style="display:none" />
+
+        <!-- Resume Upload Card -->
+        <div class="mdc-card upload-card" id="resume-card">
+          <div class="upload-card__header">
+            <span class="material-icons upload-card__icon upload-card__icon--resume">person</span>
+            <div>
+              <h2 class="mdc-typography--headline6">Your Resume</h2>
+              <p class="mdc-typography--body2">Place your file in the <code>resume/</code> folder or upload directly</p>
+            </div>
+          </div>
+          <div class="upload-drop-zone" id="resume-drop-zone">
+            <span class="material-icons drop-zone__icon">cloud_upload</span>
+            <p class="mdc-typography--body1">Drag &amp; drop your resume here</p>
+            <p class="mdc-typography--caption">Supports .txt, .pdf files</p>
+            <button type="button" class="mdc-button mdc-button--outlined upload-btn" id="resume-browse-btn">
+              <span class="mdc-button__ripple"></span>
+              <span class="material-icons mdc-button__icon">attach_file</span>
+              <span class="mdc-button__label">Browse File</span>
+            </button>
+          </div>
+          <div class="upload-status" id="resume-status">
+            <span class="material-icons status-icon status-icon--pending">hourglass_empty</span>
+            <span class="status-text mdc-typography--body2">No file loaded</span>
+          </div>
+        </div>
+
+        <!-- JD Upload Card -->
+        <div class="mdc-card upload-card" id="jd-card">
+          <div class="upload-card__header">
+            <span class="material-icons upload-card__icon upload-card__icon--jd">work</span>
+            <div>
+              <h2 class="mdc-typography--headline6">Job Description</h2>
+              <p class="mdc-typography--body2">Place your file in the <code>job-descriptions/</code> folder or upload directly</p>
+            </div>
+          </div>
+          <div class="upload-drop-zone" id="jd-drop-zone">
+            <span class="material-icons drop-zone__icon">cloud_upload</span>
+            <p class="mdc-typography--body1">Drag &amp; drop the job description here</p>
+            <p class="mdc-typography--caption">Supports .txt, .pdf files</p>
+            <button type="button" class="mdc-button mdc-button--outlined upload-btn" id="jd-browse-btn">
+              <span class="mdc-button__ripple"></span>
+              <span class="material-icons mdc-button__icon">attach_file</span>
+              <span class="mdc-button__label">Browse File</span>
+            </button>
+          </div>
+          <div class="upload-status" id="jd-status">
+            <span class="material-icons status-icon status-icon--pending">hourglass_empty</span>
+            <span class="status-text mdc-typography--body2">No file loaded</span>
+          </div>
+        </div>
+
+        <!-- Interviewer Profile Card -->
+        <div class="mdc-card interviewer-card">
+          <div class="upload-card__header">
+            <span class="material-icons upload-card__icon upload-card__icon--interviewer">supervisor_account</span>
+            <div>
+              <h2 class="mdc-typography--headline6">Interviewer Profile</h2>
+              <p class="mdc-typography--body2">Choose who is interviewing you to tailor the questions</p>
+            </div>
+          </div>
+          <div class="interviewer-grid" id="interviewer-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Prep Insights (appears after uploads) -->
+      <div id="prep-insights" class="prep-insights" style="display:none">
+        
+        <!-- Terms & Definitions -->
+        <div class="mdc-card prep-card">
+          <div class="prep-card__header">
+            <span class="material-icons prep-card__icon" style="color:#7b1fa2">library_books</span>
+            <h2 class="mdc-typography--headline6">Terms & Definitions</h2>
+            <button class="prep-expand-btn" id="terms-expand-btn" aria-label="Expand">
+              <span class="material-icons">expand_more</span>
+            </button>
+          </div>
+          <div class="prep-card__body" id="terms-body" style="display:none">
+            <div class="prep-loading" id="terms-loading">
+              <div class="prep-spinner"></div>
+              <p>Generating definitions...</p>
+            </div>
+            <div id="terms-content" class="prep-content"></div>
+          </div>
+        </div>
+
+        <!-- Topics to Prepare -->
+        <div class="mdc-card prep-card">
+          <div class="prep-card__header">
+            <span class="material-icons prep-card__icon" style="color:#1a73e8">checklist</span>
+            <h2 class="mdc-typography--headline6">Topics to Prepare</h2>
+            <button class="prep-expand-btn" id="topics-expand-btn" aria-label="Expand">
+              <span class="material-icons">expand_more</span>
+            </button>
+          </div>
+          <div class="prep-card__body" id="topics-body" style="display:none">
+            <div class="prep-loading" id="topics-loading">
+              <div class="prep-spinner"></div>
+              <p>Analyzing gaps...</p>
+            </div>
+            <div id="topics-content" class="prep-content"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Start Button -->
+      <div class="setup-actions">
+        <!-- Gemini API Key -->
+        <div class="api-key-row">
+          <div class="api-key-field">
+            <span class="material-icons api-key-icon">auto_awesome</span>
+            <input type="password" id="gemini-api-key" class="api-key-input"
+              placeholder="Paste Google Gemini API key for AI-generated questions (optional)" />
+            <button type="button" class="api-key-toggle" id="api-key-toggle" title="Show/hide key">
+              <span class="material-icons">visibility</span>
+            </button>
+          </div>
+          <div class="api-key-hint">
+            <span id="api-key-status" class="api-key-status"></span>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="api-key-link">
+              <span class="material-icons" style="font-size:13px;vertical-align:middle">open_in_new</span>
+              Get a free key from Google AI Studio
+            </a>
+          </div>
+        </div>
+
+        <button class="mdc-button mdc-button--raised start-btn" id="start-btn" disabled>
+          <span class="mdc-button__ripple"></span>
+          <span class="material-icons mdc-button__icon">play_arrow</span>
+          <span class="mdc-button__label">Start Interview</span>
+        </button>
+        <p class="mdc-typography--caption setup-hint" id="setup-hint">Upload your resume and job description to begin</p>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ PAGE ===== -->
+    <section id="page-quiz" class="page">
+
+      <!-- Quiz Header -->
+      <div class="quiz-header mdc-card">
+        <div class="quiz-header__info">
+          <div class="interviewer-badge">
+            <span class="material-icons" id="quiz-interviewer-icon">person</span>
+            <div>
+              <span class="mdc-typography--overline">Interviewer</span>
+              <span class="mdc-typography--subtitle2" id="quiz-interviewer-name">—</span>
+            </div>
+          </div>
+          <div class="quiz-session-info">
+            <span class="mdc-typography--overline">Session</span>
+            <span class="mdc-typography--subtitle2" id="quiz-session-number">1</span>
+          </div>
+          <span class="mdc-chip ai-chip" id="ai-mode-badge" style="display:none">
+            <span class="material-icons" style="font-size:14px;margin-right:4px">auto_awesome</span>AI Generated
+          </span>
+        </div>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-labels">
+            <span class="mdc-typography--caption">Answered</span>
+            <span class="mdc-typography--caption" id="quiz-progress-label">0 / 5</span>
+          </div>
+          <div class="mdc-linear-progress" id="quiz-progress-bar" role="progressbar">
+            <div class="mdc-linear-progress__buffer">
+              <div class="mdc-linear-progress__buffer-bar"></div>
+              <div class="mdc-linear-progress__buffer-dots"></div>
+            </div>
+            <div class="mdc-linear-progress__bar mdc-linear-progress__primary-bar">
+              <span class="mdc-linear-progress__bar-inner"></span>
+            </div>
+            <div class="mdc-linear-progress__bar mdc-linear-progress__secondary-bar">
+              <span class="mdc-linear-progress__bar-inner"></span>
+            </div>
+          </div>
+          <div class="quiz-score-chips">
+            <span class="score-chip score-chip--correct">
+              <span class="material-icons">check_circle</span>
+              <span id="correct-count">0</span> Correct
+            </span>
+            <span class="score-chip score-chip--wrong">
+              <span class="material-icons">cancel</span>
+              <span id="wrong-count">0</span> Wrong
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div class="quiz-loading-overlay" id="quiz-loading-overlay" style="display:none">
+        <div class="quiz-loading-inner">
+          <div class="mdc-circular-progress mdc-circular-progress--large" role="progressbar">
+            <div class="mdc-circular-progress__indeterminate-container">
+              <div class="mdc-circular-progress__spinner-layer">
+                <div class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-left">
+                  <svg class="mdc-circular-progress__indeterminate-circle-graphic" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" stroke-dasharray="113.097" stroke-dashoffset="56.549"/>
+                  </svg>
+                </div>
+                <div class="mdc-circular-progress__gap-patch">
+                  <svg class="mdc-circular-progress__indeterminate-circle-graphic" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" stroke-dasharray="113.097" stroke-dashoffset="56.549"/>
+                  </svg>
+                </div>
+                <div class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-right">
+                  <svg class="mdc-circular-progress__indeterminate-circle-graphic" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" stroke-dasharray="113.097" stroke-dashoffset="56.549"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mdc-typography--body1">Generating your questions with Gemini AI…</p>
+          <p class="mdc-typography--caption">Personalising based on your resume and JD</p>
+        </div>
+      </div>
+
+      <!-- All 5 questions rendered here -->
+      <div id="questions-list" class="questions-list"></div>
+
+      <!-- Session Complete Card -->
+      <div class="mdc-card session-complete-card" id="session-complete" style="display:none">
+        <div class="session-complete__icon">
+          <span class="material-icons">emoji_events</span>
+        </div>
+        <h2 class="mdc-typography--headline5">Session Complete!</h2>
+        <p class="mdc-typography--body1" id="session-summary-text"></p>
+        <div class="session-score-display">
+          <div class="session-score-item">
+            <span class="mdc-typography--headline3" id="final-score-pct">0%</span>
+            <span class="mdc-typography--caption">Score</span>
+          </div>
+          <div class="session-score-item">
+            <span class="mdc-typography--headline3 score-correct" id="final-correct">0</span>
+            <span class="mdc-typography--caption">Correct</span>
+          </div>
+          <div class="session-score-item">
+            <span class="mdc-typography--headline3 score-wrong" id="final-wrong">0</span>
+            <span class="mdc-typography--caption">Wrong</span>
+          </div>
+        </div>
+        <div class="session-complete__actions">
+          <button class="mdc-button mdc-button--raised" id="btn-next-session">
+            <span class="mdc-button__ripple"></span>
+            <span class="material-icons mdc-button__icon">refresh</span>
+            <span class="mdc-button__label">Next 5 Questions</span>
+          </button>
+          <button class="mdc-button mdc-button--outlined" id="btn-view-history">
+            <span class="mdc-button__ripple"></span>
+            <span class="material-icons mdc-button__icon">history</span>
+            <span class="mdc-button__label">View History</span>
+          </button>
+          <button class="mdc-button mdc-button--outlined" id="btn-new-setup">
+            <span class="mdc-button__ripple"></span>
+            <span class="material-icons mdc-button__icon">settings</span>
+            <span class="mdc-button__label">New Setup</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+        <!-- ===== HISTORY PAGE ===== -->
+    <section id="page-history" class="page">
+      <div class="page-header">
+        <h1 class="mdc-typography--headline4">Performance History</h1>
+        <p class="mdc-typography--subtitle1">Track your interview preparation progress over time.</p>
+        <button class="mdc-button mdc-button--outlined clear-history-btn" id="btn-clear-history">
+          <span class="mdc-button__ripple"></span>
+          <span class="material-icons mdc-button__icon">delete_sweep</span>
+          <span class="mdc-button__label">Clear History</span>
+        </button>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="history-stats-grid" id="history-stats-grid">
+        <div class="mdc-card stat-card">
+          <span class="material-icons stat-card__icon stat-card__icon--sessions">event_note</span>
+          <span class="mdc-typography--headline4 stat-card__value" id="stat-total-sessions">0</span>
+          <span class="mdc-typography--caption">Total Sessions</span>
+        </div>
+        <div class="mdc-card stat-card">
+          <span class="material-icons stat-card__icon stat-card__icon--questions">quiz</span>
+          <span class="mdc-typography--headline4 stat-card__value" id="stat-total-questions">0</span>
+          <span class="mdc-typography--caption">Questions Answered</span>
+        </div>
+        <div class="mdc-card stat-card">
+          <span class="material-icons stat-card__icon stat-card__icon--accuracy">target</span>
+          <span class="mdc-typography--headline4 stat-card__value" id="stat-accuracy">0%</span>
+          <span class="mdc-typography--caption">Overall Accuracy</span>
+        </div>
+        <div class="mdc-card stat-card">
+          <span class="material-icons stat-card__icon stat-card__icon--streak">local_fire_department</span>
+          <span class="mdc-typography--headline4 stat-card__value" id="stat-best-score">0%</span>
+          <span class="mdc-typography--caption">Best Session Score</span>
+        </div>
+      </div>
+
+      <!-- Chart + Breakdown row -->
+      <div class="history-chart-row">
+        <div class="mdc-card chart-card">
+          <div class="chart-card__header">
+            <h2 class="mdc-typography--subtitle1">Score Trend</h2>
+          </div>
+          <canvas id="score-chart" height="120"></canvas>
+        </div>
+        <div class="mdc-card chart-card">
+          <div class="chart-card__header">
+            <h2 class="mdc-typography--subtitle1">Accuracy by Category</h2>
+          </div>
+          <canvas id="category-chart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- Session Log -->
+      <div class="mdc-card session-log-card">
+        <div class="session-log__header">
+          <h2 class="mdc-typography--subtitle1">Session Log</h2>
+        </div>
+        <div id="session-log-list">
+          <!-- session items injected here by JS -->
+        </div>
+        <div class="empty-state" id="history-empty">
+          <span class="material-icons empty-state__icon">inbox</span>
+          <p class="mdc-typography--body1">No sessions recorded yet.</p>
+          <p class="mdc-typography--body2">Complete a quiz to see your history here.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Snackbar -->
+  <div class="mdc-snackbar" id="snackbar">
+    <div class="mdc-snackbar__surface" role="status" aria-relevant="additions">
+      <div class="mdc-snackbar__label" aria-atomic="false" id="snackbar-label"></div>
+      <div class="mdc-snackbar__actions" aria-atomic="true">
+        <button type="button" class="mdc-button mdc-snackbar__action">
+          <div class="mdc-button__ripple"></div>
+          <span class="mdc-button__label">OK</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="js/profiles.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
