@@ -237,7 +237,7 @@ const Quiz = (() => {
       const existing = el.querySelector('.option-wrong-exp');
       if (existing) existing.remove();
       if (i !== q.correctIndex && q.wrongExplanations && q.wrongExplanations[i]) {
-        const expEl = document.createElement('span');
+        const expEl = document.createElement('div');
         expEl.className   = 'option-wrong-exp';
         expEl.textContent = q.wrongExplanations[i];
         el.appendChild(expEl);

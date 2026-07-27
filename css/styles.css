@@ -366,6 +366,7 @@ code {
 .option-item {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 16px 20px;
   border: 2px solid var(--md-outline);
@@ -614,15 +615,28 @@ code {
 
 /* ---- Per-option wrong explanation ---- */
 .option-wrong-exp {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   width: 100%;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  color: var(--md-on-surface);
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(217, 48, 37, 0.06);
+  border-radius: var(--md-radius-sm);
+  border-left: 3px solid var(--md-error);
+  line-height: 1.55;
+  font-style: normal;
+  animation: fadeIn 0.3s ease;
+}
+.option-wrong-exp::before {
+  content: 'info';
+  font-family: 'Material Icons';
+  font-size: 16px;
   color: var(--md-error);
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(217, 48, 37, 0.2);
-  line-height: 1.5;
-  font-style: italic;
+  flex-shrink: 0;
+  line-height: 1.4;
 }
 .option-item.correct .option-wrong-exp { display: none; }
 
